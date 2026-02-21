@@ -1,0 +1,253 @@
+/**
+ * editor.css — Main editor layout using CSS Grid.
+ */
+
+#markdown-editor-app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ── Root container ── */
+.markdown-editor {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-main-background, #fff);
+    color: var(--color-main-text, #333);
+}
+
+/* ── Toolbar ── */
+.markdown-editor__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    height: 48px;
+    border-bottom: 1px solid var(--color-border, #e8e8e8);
+    background: var(--color-main-background, #fff);
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.toolbar__left,
+.toolbar__right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.toolbar__left {
+    flex: 1;
+}
+
+.toolbar__right {
+    flex-shrink: 0;
+}
+
+.toolbar__center {
+    flex-shrink: 0;
+}
+
+.toolbar__filename {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.toolbar__status {
+    font-size: 0.8em;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.toolbar__status--dirty {
+    color: var(--color-warning, #e67e22);
+    background: var(--color-warning-bg, #fef9e7);
+}
+
+.toolbar__status--saved {
+    color: var(--color-success, #27ae60);
+    background: var(--color-success-bg, #eafaf1);
+}
+
+/* ── View toggle buttons ── */
+.toolbar__view-toggle {
+    display: flex;
+    border: 1px solid var(--color-border, #e8e8e8);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.toolbar__view-btn {
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-maxcontrast, #666);
+    transition: background 0.15s;
+}
+
+.toolbar__view-btn:hover {
+    background: var(--color-background-hover, #f0f0f0);
+}
+
+.toolbar__view-btn.active {
+    background: var(--color-primary, #0082c9);
+    color: #fff;
+}
+
+/* ── Save button ── */
+.toolbar__save-btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* ── Workspace (split/editor/preview) ── */
+.markdown-editor__workspace {
+    display: grid;
+    flex: 1;
+    overflow: hidden;
+    grid-template-columns: 1fr 4px 1fr;
+}
+
+.markdown-editor--editor .markdown-editor__workspace {
+    grid-template-columns: 1fr;
+}
+
+.markdown-editor--preview .markdown-editor__workspace {
+    grid-template-columns: 1fr;
+}
+
+/* ── Editor pane ── */
+.editor-pane {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-right: 1px solid var(--color-border, #e8e8e8);
+}
+
+/* ── Resize handle ── */
+.split-divider {
+    background: var(--color-border, #e8e8e8);
+    cursor: col-resize;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.split-divider:hover,
+.split-divider:focus {
+    background: var(--color-primary, #0082c9);
+    outline: none;
+}
+
+/* ── Preview pane ── */
+.preview-pane {
+    overflow-y: auto;
+    padding: 16px 24px;
+    height: 100%;
+}
+
+/* ── Error banner ── */
+.markdown-editor__error {
+    background: var(--color-error, #e74c3c);
+    color: #fff;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.markdown-editor__error button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 0 4px;
+}
+
+/* ── Loading overlay ── */
+.markdown-editor__loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 1.1em;
+    color: var(--color-text-maxcontrast, #666);
+}
+
+/* ── CodeMirror wikilink highlight ── */
+.cm-wikilink {
+    color: var(--color-primary, #0082c9);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ── Frontmatter panel ── */
+.frontmatter-panel {
+    border-bottom: 1px solid var(--color-border, #e8e8e8);
+    background: var(--color-background-dark, #f8f8f8);
+    flex-shrink: 0;
+    font-size: 0.85em;
+}
+
+.frontmatter-panel__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.frontmatter-panel__title {
+    font-weight: 600;
+    color: var(--color-text-maxcontrast, #666);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.8em;
+}
+
+.frontmatter-panel__toggle {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--color-text-maxcontrast, #666);
+}
+
+.frontmatter-panel__body {
+    padding: 4px 12px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.frontmatter-panel__row {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.frontmatter-panel__key {
+    font-weight: 600;
+    color: var(--color-text-maxcontrast, #666);
+}
+
+.frontmatter-panel__key::after {
+    content: ':';
+}
+
+.frontmatter-panel__value {
+    color: var(--color-main-text, #333);
+}

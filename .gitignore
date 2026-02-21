@@ -1,0 +1,7 @@
+node_modules/
+vendor/
+js/
+dist/
+tests/coverage/
+*.tar.gz
+.DS_Store

@@ -1,0 +1,162 @@
+/**
+ * callouts.css — Obsidian-style callout types with colors and icons.
+ */
+
+.callout {
+    border-radius: 6px;
+    border: 1px solid transparent;
+    margin: 1em 0;
+    overflow: hidden;
+}
+
+.callout-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.callout-title::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    flex-shrink: 0;
+}
+
+.callout-content {
+    padding: 8px 12px;
+}
+
+.callout-foldable .callout-title {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ── Note ── */
+.callout-note {
+    background: #e8f4fd;
+    border-color: #0082c9;
+}
+.callout-note .callout-title {
+    background: #bee3f8;
+    color: #0082c9;
+}
+
+/* ── Tip / Success / Check / Done ── */
+.callout-tip,
+.callout-success,
+.callout-check,
+.callout-done {
+    background: #eafaf1;
+    border-color: #27ae60;
+}
+.callout-tip .callout-title,
+.callout-success .callout-title,
+.callout-check .callout-title,
+.callout-done .callout-title {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* ── Important / Info ── */
+.callout-important,
+.callout-info,
+.callout-abstract,
+.callout-summary,
+.callout-todo {
+    background: #e8f4fd;
+    border-color: #17a2b8;
+}
+.callout-important .callout-title,
+.callout-info .callout-title,
+.callout-abstract .callout-title,
+.callout-summary .callout-title,
+.callout-todo .callout-title {
+    background: #bee5eb;
+    color: #0c5460;
+}
+
+/* ── Warning / Caution / Attention ── */
+.callout-warning,
+.callout-caution,
+.callout-attention {
+    background: #fff8e1;
+    border-color: #f59e0b;
+}
+.callout-warning .callout-title,
+.callout-caution .callout-title,
+.callout-attention .callout-title {
+    background: #ffeeba;
+    color: #856404;
+}
+
+/* ── Danger / Error / Failure / Fail / Missing ── */
+.callout-danger,
+.callout-error,
+.callout-failure,
+.callout-fail,
+.callout-missing {
+    background: #fde8e8;
+    border-color: #e74c3c;
+}
+.callout-danger .callout-title,
+.callout-error .callout-title,
+.callout-failure .callout-title,
+.callout-fail .callout-title,
+.callout-missing .callout-title {
+    background: #f5c6cb;
+    color: #721c24;
+}
+
+/* ── Bug ── */
+.callout-bug {
+    background: #fde8e8;
+    border-color: #c0392b;
+}
+.callout-bug .callout-title {
+    background: #f5c6cb;
+    color: #721c24;
+}
+
+/* ── Question / Help / FAQ ── */
+.callout-question,
+.callout-help,
+.callout-faq {
+    background: #f5e6ff;
+    border-color: #8e44ad;
+}
+.callout-question .callout-title,
+.callout-help .callout-title,
+.callout-faq .callout-title {
+    background: #e9d5ff;
+    color: #5b21b6;
+}
+
+/* ── Example ── */
+.callout-example {
+    background: #f0f0f0;
+    border-color: #666;
+}
+.callout-example .callout-title {
+    background: #ddd;
+    color: #333;
+}
+
+/* ── Quote ── */
+.callout-quote {
+    background: #f9f9f9;
+    border-color: #aaa;
+    border-left-width: 4px;
+}
+.callout-quote .callout-title {
+    background: #eee;
+    color: #555;
+}

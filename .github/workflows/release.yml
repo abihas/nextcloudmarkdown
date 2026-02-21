@@ -1,0 +1,62 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Create release tarball
+        run: |
+          APP_NAME="markdown_editor"
+          TAG="${{ github.ref_name }}"
+
+          mkdir -p /tmp/${APP_NAME}
+          rsync -av \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='vendor' \
+            --exclude='src' \
+            --exclude='tests' \
+            --exclude='.github' \
+            --exclude='*.tar.gz' \
+            --exclude='Makefile' \
+            --exclude='vite.config.ts' \
+            --exclude='tsconfig.json' \
+            --exclude='package.json' \
+            --exclude='package-lock.json' \
+            --exclude='composer.json' \
+            --exclude='phpunit.xml' \
+            . /tmp/${APP_NAME}/
+
+          cd /tmp
+          tar -czf ${APP_NAME}.tar.gz ${APP_NAME}/
+          mv ${APP_NAME}.tar.gz ${{ github.workspace }}/
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: markdown_editor.tar.gz
+          generate_release_notes: true
+          name: "Markdown Editor ${{ github.ref_name }}"
